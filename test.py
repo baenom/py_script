@@ -82,7 +82,7 @@ def check_event_viewer_crashes():
     print("-" * 55)
     # PowerShell을 이용해 최근 3일 내 Application 에러 로그 중 피파/넥슨 관련 기록 추출
     ps_script = (
-        "Get-WinEvent -FilterHashtable @{LogName='Application'; Level=2; StartTime=(Get-Date).AddDays(-3)} -ErrorAction SilentlyContinue | "
+        "Get-WinEvent -FilterHashtable @{LogName='Application'; Level=2; StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | "
         "Where-Object {$_.Message -match 'fczf|fifa|nexon|ngs|blackcipher|nvlddmkm|d3d'} | "
         "Select-Object -First 5 TimeCreated, ProviderName, Message | Format-List"
     )
@@ -90,7 +90,7 @@ def check_event_viewer_crashes():
 
     if not logs:
         print(
-            "- 최근 3일간 이벤트 뷰어에 기록된 직접적인 앱 크래시 로그가 없습니다."
+            "- 최근 30일간 이벤트 뷰어에 기록된 직접적인 앱 크래시 로그가 없습니다."
         )
         print(
             "  (단순 네트워크 끊김이나 보안 모듈의 강제 조용한 종료(Silent Exit)일 가능성이 높음)"

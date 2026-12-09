@@ -24,11 +24,11 @@ jobs:
         run: python -m pip install --upgrade pip pyinstaller
 
       - name: Build EXE with PyInstaller
-        run: pyinstaller --onefile main.py
+        run: pyinstaller --onefile test.py
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
-          name: main-exe
-          path: dist/main.exe
+          name: test-exe
+          path: dist/test.exe
           if-no-files-found: error
